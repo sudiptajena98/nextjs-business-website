@@ -1,5 +1,6 @@
 
 import { ChevronDown } from "lucide-react";
+import Link from "next/link";
 
 export default function Header() {
   return (
@@ -25,15 +26,23 @@ export default function Header() {
         ].map((item) => (
           <a
             key={item}
-            href={`#${item.toLowerCase()}`}
+             href={item === "Home" ? "/" : `/${item.toLowerCase()}`}
             className="flex items-center gap-2 text-[15px] text-[#666666] no-underline transition-colors hover:text-[#245bd7]"
           >
             {item}
             <ChevronDown size={16} />
           </a>
         ))}
-      </nav>
 
+        {/* Contact Us Button */}
+        <Link
+          href="/contact"
+          className="rounded-lg bg-[#245bd7] px-6 py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#1948b0]"
+        >
+          Contact Us
+        </Link>
+
+      </nav>
     </header>
   );
 }
